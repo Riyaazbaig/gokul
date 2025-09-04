@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YogaLife - Traditional Yoga & Wellness</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Top Bar Styles */
+        .top-bar {
+            background-color: #2c3e50;
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .contact-info {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .top-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .top-links a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        
+        /* Navigation Bar Styles */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: #3498db;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-menu a:hover {
+            color: #3498db;
+        }
+        
+        .cta-button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Hero Carousel Styles */
+        .carousel {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+        }
+        
+        .carousel-inner {
+            width: 700%;
+            height: 100%;
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .carousel-item {
+            width: 14.2857%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+        }
+        
+        .carousel-item:nth-child(1) { background-image: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .carousel-item:nth-child(2) { background-image: url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .carousel-item:nth-child(3) { background-image: url('https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .carousel-item:nth-child(4) { background-image: url('https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .carousel-item:nth-child(5) { background-image: url('https://images.unsplash.com/photo-1518611012118-696072aa579a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .carousel-item:nth-child(6) { background-image: url('https://images.unsplash.com/photo-1510894347713-fc3ed6fdf539?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .carousel-item:nth-child(7) { background-image: url('https://images.unsplash.com/photo-1549576490-b0b4831ef60a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        
+        .carousel-content {
+            color: white;
+            text-align: center;
+            width: 100%;
+            padding: 0 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .carousel-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .carousel-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .carousel-btn {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            display: inline-block;
+        }
+        
+        .carousel-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .carousel-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .carousel-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .carousel-indicator.active {
+            background-color: white;
+        }
+        
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.3);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .carousel-arrow:hover {
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+        
+        .carousel-arrow.prev {
+            left: 20px;
+        }
+        
+        .carousel-arrow.next {
+            right: 20px;
+        }
+        
+        /* About Section Styles */
+        .about-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .about-column {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .blessings {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .blessings img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+        
+        .blessings h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .mission {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .mission h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .mission p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .service-card {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-card i {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        
+        .service-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        /* Stats Section Styles */
+        .stats-section {
+            background-color: #3498db;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .stat-item {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .top-bar-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .carousel {
+                height: 400px;
+            }
+            
+            .carousel-content h2 {
+                font-size: 2rem;
+            }
+            
+            .about-container {
+                flex-direction: column;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="contact-info">
+                <a href="tel:123456789"><i class="fas fa-phone"></i> 123456789</a>
+                <a href="mailto:yoga@gmail.com"><i class="fas fa-envelope"></i> yoga@gmail.com</a>
+            </div>
+            <div class="top-links">
+                <a href="#">About Us</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Yoga<span>Life</span></a>
+            <ul class="nav-menu">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Panchkarma</a></li>
+                <li><a href="#">Corporate Wellness</a></li>
+                <li><a href="#">Yoga Retreat</a></li>
+                <li><a href="#">Yoga Cafe</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <a href="#" class="cta-button">Book a Session</a>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <div class="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item">
+                <div class="carousel-content">
+                    <h2>Discover Inner Peace</h2>
+                    <p>Join our yoga classes and transform your life with ancient practices</p>
+                    <a href="#" class="carousel-btn">Get Started</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-content">
+                    <h2>Traditional Panchkarma</h2>
+                    <p>Experience the healing power of Ayurvedic detoxification</p>
+                    <a href="#" class="carousel-btn">Learn More</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-content">
+                    <h2>Corporate Wellness Programs</h2>
+                    <p>Boost productivity and reduce stress with our tailored programs</p>
+                    <a href="#" class="carousel-btn">Explore Programs</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-content">
+                    <h2>Yoga Retreats</h2>
+                    <p>Immerse yourself in yoga at our serene retreat locations</p>
+                    <a href="#" class="carousel-btn">View Retreats</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-content">
+                    <h2>Healthy Yoga Cafe</h2>
+                    <p>Nourish your body with our organic, plant-based cuisine</p>
+                    <a href="#" class="carousel-btn">Visit Cafe</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-content">
+                    <h2>Expert Instructors</h2>
+                    <p>Learn from certified yoga teachers with decades of experience</p>
+                    <a href="#" class="carousel-btn">Meet Our Team</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-content">
+                    <h2>Begin Your Journey Today</h2>
+                    <p>Your path to wellness and mindfulness starts here</p>
+                    <a href="#" class="carousel-btn">Join Now</a>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-arrow prev"><i class="fas fa-chevron-left"></i></div>
+        <div class="carousel-arrow next"><i class="fas fa-chevron-right"></i></div>
+        <div class="carousel-controls">
+            <div class="carousel-indicator active"></div>
+            <div class="carousel-indicator"></div>
+            <div class="carousel-indicator"></div>
+            <div class="carousel-indicator"></div>
+            <div class="carousel-indicator"></div>
+            <div class="carousel-indicator"></div>
+            <div class="carousel-indicator"></div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container about-container">
+            <div class="about-column">
+                <div class="blessings">
+                    <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Yugrishi">
+                    <h3>Blessings of Yugrishi</h3>
+                    <p>Our practice is blessed by the ancient wisdom of Yugrishi, carrying forward the authentic traditions of yoga and meditation for modern wellness.</p>
+                </div>
+            </div>
+            <div class="about-column">
+                <div class="mission">
+                    <h2>Know Yoga… Know Life</h2>
+                    <p>At YogaLife, we believe that yoga is not just a practice but a way of life. Our holistic approach combines physical postures, breathing techniques, meditation, and Ayurvedic principles to help you achieve balance and harmony.</p>
+                    <p>With over two decades of experience, our certified instructors are dedicated to guiding you on your wellness journey, whether you're a beginner or an advanced practitioner.</p>
+                    <a href="#" class="cta-button">Learn More About Us</a>
+                </div>
+            </div>
+            <div class="about-column">
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-utensils"></i>
+                        <h3>Yoga Café</h3>
+                        <p>Organic, plant-based nutrition for yogis</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-spa"></i>
+                        <h3>Panchkarma</h3>
+                        <p>Traditional Ayurvedic detoxification treatments</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-mountain"></i>
+                        <h3>Yoga Retreat</h3>
+                        <p>Immersive experiences in serene locations</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-building"></i>
+                        <h3>Corporate Wellness</h3>
+                        <p>Tailored programs for organizations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container stats-container">
+            <div class="stat-item">
+                <div class="stat-number">20+</div>
+                <div class="stat-label">Years of Experience</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">20,000+</div>
+                <div class="stat-label">Happy Customers</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Satisfaction</div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Carousel functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const carouselInner = document.querySelector('.carousel-inner');
+            const carouselItems = document.querySelectorAll('.carousel-item');
+            const indicators = document.querySelectorAll('.carousel-indicator');
+            const prevButton = document.querySelector('.carousel-arrow.prev');
+            const nextButton = document.querySelector('.carousel-arrow.next');
+            let currentIndex = 0;
+            const itemCount = carouselItems.length;
+            const intervalTime = 5000;
+            let carouselInterval;
+            
+            // Function to update carousel position
+            function updateCarousel() {
+                carouselInner.style.transform = `translateX(-${currentIndex * (100 / itemCount)}%)`;
+                
+                // Update indicators
+                indicators.forEach((indicator, index) => {
+                    if (index === currentIndex) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Function to move to next slide
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % itemCount;
+                updateCarousel();
+            }
+            
+            // Function to move to previous slide
+            function prevSlide() {
+                currentIndex = (currentIndex - 1 + itemCount) % itemCount;
+                updateCarousel();
+            }
+            
+            // Set up auto-sliding
+            function startCarousel() {
+                carouselInterval = setInterval(nextSlide, intervalTime);
+            }
+            
+            // Stop auto-sliding when user interacts with carousel
+            function stopCarousel() {
+                clearInterval(carouselInterval);
+            }
+            
+            // Event listeners for controls
+            nextButton.addEventListener('click', function() {
+                stopCarousel();
+                nextSlide();
+                startCarousel();
+            });
+            
+            prevButton.addEventListener('click', function() {
+                stopCarousel();
+                prevSlide();
+                startCarousel();
+            });
+            
+            // Event listeners for indicators
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', function() {
+                    stopCarousel();
+                    currentIndex = index;
+                    updateCarousel();
+                    startCarousel();
+                });
+            });
+            
+            // Start the carousel
+            startCarousel();
+            
+            // Pause carousel on hover
+            const carousel = document.querySelector('.carousel');
+            carousel.addEventListener('mouseenter', stopCarousel);
+            carousel.addEventListener('mouseleave', startCarousel);
+        });
+    </script>
+</body>
+</html>
